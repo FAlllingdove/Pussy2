@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML iframe</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: #E6E6E6;
+            color: #333;
+        }
+
+        header {
+            background: #001F3D;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 15px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .centertext{
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #001F3D;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        code {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+
+        pre {
+            background: #F9B2D7;
+            color: #001F3D;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background: #F9B2D7;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            background: #001F3D;
+            color: white;
+        }
+
+        .pussy1{
+            font-size: 50px;
+            color:#E6E6E6;
+            text-align: center;
+            font-family:'Franklin Gothic Medium', Arial;
+        }
+
+        iframe.demo {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+        }
+        .container {
+    display: flex;
+    flex-direction: column;
+    height: 10vh;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* Cards */
+.card {
+    flex: 1;
+    background: white;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    text-decoration: none;
+    color: #001F3D;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.container:hover .card {
+    flex: 0.8;
+    opacity: 0.7;
+}
+
+.container .card:hover {
+    flex: 2;
+    opacity: 1;
+    transform: scale(1.02);
+}
+     
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="pussy1">
+        <p>HTML iframe</p>
+    </div>
+</header>
+
+<main>
+
+    <section>
+        <h2>What is an iframe?</h2>
+        <p>
+            An <strong>iframe</strong> is used to display another webpage inside your webpage.
+        </p>
+
+        <pre>
+&lt;iframe src="https://example.com"&gt;&lt;/iframe&gt;
+</pre>
+
+        <div class="highlight">
+            iframe = webpage inside a webpage
+        </div>
+    </section>
+
+    <section>
+        <h2>Basic Example</h2>
+
+        <pre>
+&lt;iframe src="https://example.com"&gt;&lt;/iframe&gt;
+</pre>
+
+        <iframe class="demo" src="https://example.com"></iframe>
+    </section>
+
+    <section>
+        <h2>Width and Height</h2>
+
+        <pre>
+&lt;iframe src="https://example.com" width="400" height="200"&gt;&lt;/iframe&gt;
+</pre>
+
+        <p>You can control the size using width and height.</p>
+    </section>
+
+    <section>
+        <h2>iframe Sandbox (Important)</h2>
+
+        <pre>
+&lt;iframe sandbox="allow-scripts"&gt;&lt;/iframe&gt;
+</pre>
+
+        <div class="highlight">
+            The sandbox attribute increases security by restricting what the iframe can do.
+        </div>
+    </section>
+
+    <section>
+        <h2>Using iframe for HTML Preview</h2>
+
+        <pre>
+iframe.srcdoc = "&lt;h1&gt;Hello&lt;/h1&gt;";
+</pre>
+
+        <p>
+            You can use <code>srcdoc</code> to display HTML code dynamically.
+        </p>
+    </section>
+
+</main>
+
+<main>
+    <div class="container">
+        <a class="card" href="test3.html">Test 3</a>
+        <a class="card" href="tutorial2.html">Previous Lesson</a>
+        <a class="card" href="index.html">Home</a>
+    </div>
+</main>
+
+<footer>
+    <p>I&S corporation © 2026</p>
+</footer>
+
+</body>
+</html>

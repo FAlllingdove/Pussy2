@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Classes Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: #E6E6E6;
+            color: #333;
+        }
+
+        header {
+            background: #001F3D;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 15px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .centertext{
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #001F3D;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            border-radius: 10px;
+            padding: 10px;
+            font-family: monospace;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: #001F3D;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        iframe {
+            width: 100%;
+            height: 150px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .success { color: green; }
+        .error { color: red; }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            background: #001F3D;
+            color: white;
+        }
+
+        .pussy1{
+            font-size: 50px;
+            color:#E6E6E6;
+            text-align: center;
+            font-family:'Franklin Gothic Medium', Arial;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="pussy1">
+        <p>HTML Classes Test</p>
+    </div>
+</header>
+
+<main>
+
+    <h2 id="questionTitle"></h2>
+    <p id="questionText"></p>
+
+    <textarea id="userInput" placeholder="Write your HTML here..."></textarea>
+
+    <br>
+    <button onclick="runCode()">Run Code</button>
+    <button onclick="checkAnswer()">Check Answer</button>
+
+    <iframe id="preview" sandbox="allow-scripts"></iframe>
+
+    <p id="feedback" class="feedback"></p>
+
+</main>
+
+<script>
+const questions = [
+    {
+        title: "Exercise 1",
+        text: "Create a paragraph with class 'red-text'",
+        answer: '<p class="red-text">'
+    },
+    {
+        title: "Exercise 2",
+        text: "Create a paragraph with TWO classes: 'box' and 'blue-text'",
+        answer: 'class="box blue-text"'
+    },
+    {
+        title: "Exercise 3",
+        text: "Create a paragraph with class 'big-text' and write 'Hello'",
+        answer: '<p class="big-text">hello</p>'
+    }
+];
+
+let currentQuestion = 0;
+
+function loadQuestion() {
+    document.getElementById("questionTitle").innerText = questions[currentQuestion].title;
+    document.getElementById("questionText").innerText = questions[currentQuestion].text;
+    document.getElementById("userInput").value = "";
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("preview").srcdoc = "";
+}
+
+function runCode() {
+    const code = document.getElementById("userInput").value;
+    document.getElementById("preview").srcdoc = code;
+}
+
+function normalize(str) {
+    return str.replace(/\s+/g, '').toLowerCase();
+}
+
+function checkAnswer() {
+    const userAnswer = normalize(document.getElementById("userInput").value);
+    const correctAnswer = normalize(questions[currentQuestion].answer);
+    const feedback = document.getElementById("feedback");
+
+    if (userAnswer.includes(correctAnswer)) {
+        feedback.innerText = "✅ Correct!";
+        feedback.className = "feedback success";
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            setTimeout(loadQuestion, 1000);
+        } else {
+            document.querySelector("main").innerHTML = `
+                <h2 class="centertext">🎉 You passed the lesson!</h2>
+                <div class="centertext">
+                    <a href="index.html">
+                        <button>🏠 Go Home</button>
+                    </a>
+                </div>
+            `;
+        }
+    } else {
+        feedback.innerText = "❌ Try again!";
+        feedback.className = "feedback error";
+    }
+}
+
+loadQuestion();
+</script>
+
+<footer>
+    <p>I&S corporation © 2026</p>
+</footer>
+
+</body>
+</html>

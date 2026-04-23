@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML5 Quiz with Preview</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #E6E6E6;
+}
+
+header {
+    background: #001F3D;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+main {
+    max-width: 900px;
+    margin: 15px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 30px;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: monospace;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: #001F3D;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+iframe {
+    width: 100%;
+    height: 150px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.feedback {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.success { color: green; }
+.error { color: red; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HTML5 Interactive Quiz</h1>
+</header>
+
+<main>
+    <h2 id="questionTitle"></h2>
+    <p id="questionText"></p>
+
+    <textarea id="userInput" placeholder="Write your Pussy here..."></textarea>
+
+    <br>
+    <button onclick="runCode()">Run Code</button>
+    <button onclick="checkAnswer()">Check Answer</button>
+
+    <iframe id="preview" sandbox="allow-scripts"></iframe>
+
+    <p id="feedback" class="feedback"></p>
+</main>
+
+<script>
+const questions = [
+    {
+        title: "Exercise 1",
+        text: "Create a paragraph with 'Hello World'",
+        answer: "1"
+    },
+    {
+        title: "Exercise 2",
+        text: "Create a heading with 'Welcome'",
+        answer: "2"
+    }
+];
+
+let currentQuestion = 0;
+
+function loadQuestion() {
+    document.getElementById("questionTitle").innerText = questions[currentQuestion].title;
+    document.getElementById("questionText").innerText = questions[currentQuestion].text;
+    document.getElementById("userInput").value = "";
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("preview").srcdoc = "";
+}
+
+function runCode() {
+    const code = document.getElementById("userInput").value;
+    document.getElementById("preview").srcdoc = code;
+}
+
+function normalize(str) {
+    return str.replace(/\s+/g, '').toLowerCase();
+}
+
+function checkAnswer() {
+    const userAnswer = normalize(document.getElementById("userInput").value);
+    const correctAnswer = normalize(questions[currentQuestion].answer);
+    const feedback = document.getElementById("feedback");
+
+    if (userAnswer.includes(correctAnswer)) {
+        feedback.innerText = "✅ Correct!";
+        feedback.className = "feedback success";
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            setTimeout(loadQuestion, 1000);
+        } else {
+            document.querySelector("main").innerHTML = `
+    <h2 style="text-align:center;">🎉 You passed the lesson!</h2>
+    
+    <div style="text-align:center; margin-top:20px;">
+        <a href="index.html">
+            <button>🏠 Go Home</button>
+        </a>
+    </div>
+`;
+        }
+    } else {
+        feedback.innerText = "❌ Try again!";
+        feedback.className = "feedback error";
+    }
+}
+
+loadQuestion();
+</script>
+
+
+</body>
+</html>

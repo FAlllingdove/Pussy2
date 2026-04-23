@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Classes</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: #E6E6E6;
+            color: #333;
+        }
+
+        header {
+            background: #001F3D;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 15px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .centertext{
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #001F3D;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        code {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+
+        pre {
+            background: #F9B2D7;
+            color: #001F3D;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background: #F9B2D7;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            background: #001F3D;
+            color: white;
+        }
+
+        .pussy1{
+            font-size: 50px;
+            color:#E6E6E6;
+            text-align: center;
+            font-family:'Franklin Gothic Medium', Arial;
+        }
+
+        /* Example class styles */
+        .example-box {
+            background: #F9B2D7;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .blue-text {
+            color: blue;
+        }
+        .container {
+    display: flex;
+    flex-direction: column;
+    height: 10vh;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* Cards */
+.card {
+    flex: 1;
+    background: white;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    text-decoration: none;
+    color: #001F3D;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.container:hover .card {
+    flex: 0.8;
+    opacity: 0.7;
+}
+
+.container .card:hover {
+    flex: 2;
+    opacity: 1;
+    transform: scale(1.02);
+}
+     
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="pussy1">
+        <p>HTML Classes</p>
+    </div>
+</header>
+
+<main>
+
+    <section>
+        <h2>What is a Class?</h2>
+        <p>
+            A <strong>class</strong> is an attribute used to group HTML elements so they can be styled or manipulated together.
+        </p>
+
+        <pre>
+&lt;p class="example"&gt;Hello&lt;/p&gt;
+</pre>
+
+        <div class="highlight">
+            The <code>class</code> attribute connects HTML with CSS.
+        </div>
+    </section>
+
+    <section>
+        <h2>Using Classes in CSS</h2>
+
+        <pre>
+.example {
+    color: red;
+}
+</pre>
+
+        <p>This will make all elements with class <code>example</code> red.</p>
+    </section>
+
+    <section>
+        <h2>Example</h2>
+
+        <pre>
+&lt;p class="blue-text"&gt;This is blue&lt;/p&gt;
+</pre>
+
+        <div class="example-box">
+            <p class="blue-text">This is blue</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Multiple Elements with Same Class</h2>
+
+        <pre>
+&lt;p class="box"&gt;Text 1&lt;/p&gt;
+&lt;p class="box"&gt;Text 2&lt;/p&gt;
+</pre>
+
+        <p>Both elements will share the same style.</p>
+    </section>
+
+    <section>
+        <h2>Multiple Classes</h2>
+
+        <pre>
+&lt;p class="box blue-text"&gt;Styled text&lt;/p&gt;
+</pre>
+
+        <div class="highlight">
+            You can combine multiple classes in one element.
+        </div>
+    </section>
+
+</main>
+
+<main>
+   <div class="container">
+        <a class="card" href="test2.html">Test 2</a>
+        <a class="card" href="tutorial1.html">Previous Lesson</a>
+        <a class="card" href="index.html">Home</a>
+    </div>
+</main>
+
+<footer>
+    <p>I&S corporation © 2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn with Luffy</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #F9B2D7;
+}
+
+/* Container */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* Cards */
+.card {
+    flex: 1;
+    background: white;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.45s ease;
+    text-decoration: none;
+    color: #001F3D;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.container:hover .card {
+    flex: 0.8;
+    opacity: 0.7;
+}
+
+.container .card:hover {
+    flex: 2;
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+/* Text styles */
+.title {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.link {
+    font-size: 40px;
+    font-weight: bold;
+}
+.color0{
+    color:white;
+}
+.color1{
+    background: #213C51;
+}
+.color2{
+    background: #6594B1;
+}
+.color3{
+    background: #DDAED3;
+}
+.color4{
+    background: #EEEEEE;
+}
+.card img {
+
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card title color1 color0">
+        Learn with Luffy 
+        <img src="pngegg (1).png" alt="index">
+    </div>
+
+    <a class="card link color2" href="tutorial1.html">
+        Tutorial 1
+        <img src="pngegg.png" alt="index1">
+    </a>
+
+    <a class="card link color3" href="tutorial2.html">
+        <img src="pngegg (3).png" alt="index1">
+        Tutorial 2
+    </a>
+
+    <a class="card link color4" href="tutorial3.html">
+        Tutorial 3
+        <img src="pngegg (4).png" alt="index1">
+    </a>
+
+</div>
+
+</body>
+</html>
